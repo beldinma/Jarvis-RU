@@ -128,4 +128,6 @@
     <string name="help_openrouter">Получите ключ API на openrouter.ai/keys. Используйте ID модели с сайта.</string>
     <string name="lang_en">Английский · офлайн</string>
     <string name="lang_hi">Хинди · Google</string>
+    <string name="lang_ru">Русский · Google</string>
+    <string name="lang_ru_hint">Русское распознавание речи использует системный сервис и может требовать интернет. Фраза активации пока английская.</string>
 </resources>

@@ -11,7 +11,9 @@ object ReplyLanguage {
 
     /** One line for the model, given with every request. [speechLanguage] is "en" or "hi" (see Settings). */
     fun instruction(speechLanguage: String): String =
-        if (speechLanguage == "hi") {
+        if (speechLanguage == "ru") {
+            "Always answer in Russian. Use natural Russian for all replies and task summaries."
+        } else if (speechLanguage == "hi") {
             "The user may speak Hindi or Hinglish. Understand it, but always answer in English, in Latin letters, " +
                 "because your voice speaks English only."
         } else {
@@ -23,6 +25,7 @@ object ReplyLanguage {
      * phone's language, so a phone set to Hindi heard English commands as Hindi.
      */
     fun recognizerTag(speechLanguage: String, phone: Locale = Locale.getDefault()): String = when {
+        speechLanguage == "ru" -> "ru-RU"
         speechLanguage == "hi" -> "hi-IN"
         else -> englishTag(phone)
     }

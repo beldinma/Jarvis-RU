@@ -283,8 +283,8 @@ class Settings(context: Context) {
 
     /** "en" = offline English recognizer; "hi" = Google recognizer in Hindi (also understands Hinglish). */
     var speechLanguage: String
-        get() = prefs.getString("speech_lang", "en") ?: "en"
-        set(v) = prefs.edit().putString("speech_lang", if (v == "hi") "hi" else "en").apply()
+        get() = prefs.getString("speech_lang", "ru") ?: "ru"
+        set(v) = prefs.edit().putString("speech_lang", if (v in listOf("ru", "hi", "en")) v else "ru").apply()
 
     /** Ask before placing calls or sending messages. */
     var confirmSensitive: Boolean

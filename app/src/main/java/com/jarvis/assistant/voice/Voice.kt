@@ -47,6 +47,7 @@ class Speaker(context: Context, private val offlineOnly: Boolean = false) {
         get() = configurationError ?: if (cloudConfig() != null || settings.voiceEngine in CLOUD_VOICES.map { it.id }) cloud.lastError else Kokoro.lastError
 
     fun speak(text: String, onDone: () -> Unit = {}) {
+        if (settings.speechLanguage == "ru" && !offlineOnly) { speakWithSystem(text, onDone); return }
         val config = cloudConfig()
         configurationError = null
         speakingWithSystem = false
@@ -89,7 +90,7 @@ class Speaker(context: Context, private val offlineOnly: Boolean = false) {
         speakingWithSystem = true
         measurable = false
         // Replies are in English, so read them with an English voice whatever the phone's language is.
-        system.locale = java.util.Locale.forLanguageTag(ReplyLanguage.englishTag())
+        system.locale = java.util.Locale.forLanguageTag(if (settings.speechLanguage == "ru") "ru-RU" else ReplyLanguage.englishTag())
         system.speak(text, onDone)
     }
 

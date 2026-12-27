@@ -244,4 +244,6 @@
     <string name="steps_load_failed">Couldn’t load the recorded steps.</string>
     <string name="no_steps">No steps were recorded for this task.</string>
     <string name="step_of">Step %1$d of %2$d\n\n%3$s</string>
+    <string name="lang_ru">Russian · Google</string>
+    <string name="lang_ru_hint">Russian speech recognition uses the system recognizer and may require internet. Wake phrase remains English.</string>
 </resources>

@@ -97,7 +97,7 @@
     <string name="item_bg_title">Работа в фоне</string>
     <string name="item_wake_title">Фраза активации</string>
     <string name="item_speech_title">Распознавание речи</string>
-    <string name="item_voice_title">Голос Kokoro</string>
+    <string name="item_voice_title">Голос Kokoro RU</string>
     <string name="unpacking">Распаковка…</string>
     <string name="downloading_percent">Загрузка… %1$d%%</string>
     <string name="download_failed">Ошибка загрузки: %1$s</string>
@@ -130,4 +130,7 @@
     <string name="lang_hi">Хинди · Google</string>
     <string name="lang_ru">Русский · Google</string>
     <string name="lang_ru_hint">Русское распознавание речи использует системный сервис и может требовать интернет. Фраза активации пока английская.</string>
+    <string name="kokoro_voice_tip">Дима — экспериментальный русский нейросетевой голос</string>
+    <string name="item_voice_sub">Русский локальный голос · в тестовом APK</string>
+    <string name="engine_kokoro">Kokoro RU · на телефоне</string>
 </resources>

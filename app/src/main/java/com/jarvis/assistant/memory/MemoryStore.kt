@@ -162,6 +162,12 @@ class MemoryStore private constructor(context: Context) :
     fun search(query: String, limit: Int = 4): List<MemoryFact> {
         val terms = MemoryPrompt.searchTerms(query)
         if (terms.isEmpty()) return emptyList()
+        // SQLite's default case folding is ASCII-only; compare Cyrillic in Kotlin.
+        if (terms.any { term -> term.any { it.code > 127 } }) {
+            return readFacts("SELECT id, text, style FROM fact ORDER BY updated DESC", emptyArray())
+                .filter { fact -> terms.any { term -> fact.text.contains(term, ignoreCase = true) } }
+                .take(limit)
+        }
         if (ftsReady) {
             try {
                 val match = terms.joinToString(" OR ") { "$it*" }
@@ -313,14 +319,9 @@ class MemoryStore private constructor(context: Context) :
         // Avoid deleting unrelated facts from very short search terms.
         if (w.length < 3) return removed
 
-        val ids = db.rawQuery(
-            "SELECT id FROM fact WHERE lower(text) LIKE ?",
-            arrayOf("%$w%"),
-        ).use {
-            val l = ArrayList<Long>()
-            while (it.moveToNext()) l += it.getLong(0)
-            l
-        }
+        // Literal Unicode comparison avoids SQL LIKE wildcards and Cyrillic case mismatches.
+        val ids = readFacts("SELECT id, text, style FROM fact", emptyArray())
+            .filter { it.text.contains(w, ignoreCase = true) }.map { it.id }
 
         ids.forEach { delete(Kind.FACT, it); removed++ }
         return removed

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_ru">रूसी · Google</string>
+    <string name="lang_ru_hint">रूसी भाषा की आवाज़ पहचान फ़ोन के सिस्टम का उपयोग करती है और इंटरनेट की आवश्यकता हो सकती है। जगाने वाला वाक्यांश अंग्रेज़ी में ही रहता है।</string>
+</resources>

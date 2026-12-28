@@ -556,32 +556,34 @@ class FastActionExecutor(
 
     /** Carries out a memory request. Only called for sentences the user spoke. */
     fun handleMemory(intent: MemoryIntent): Result {
-        val store = memory() ?: return Result(true, false, "My memory isn't available right now.")
+        fun msg(ru: String, en: String): String = if (settings.speechLanguage == "ru") ru else en
+        val refusal = msg("Сэр, я не сохраняю пароли, коды доступа и другие секреты.", SensitiveFilter.REFUSAL)
+        val store = memory() ?: return Result(true, false, msg("Память пока недоступна.", "My memory isn't available right now."))
         return when (intent) {
             is MemoryIntent.TeachApp -> teach(store, intent)
             is MemoryIntent.TeachPhrase -> {
-                if (SensitiveFilter.isSensitive(intent.phrase) || SensitiveFilter.isSensitive(intent.meaning)) Result(true, false, SensitiveFilter.REFUSAL)
+                if (SensitiveFilter.isSensitive(intent.phrase) || SensitiveFilter.isSensitive(intent.meaning)) Result(true, false, refusal)
                 else {
                     store.addPhraseCorrection(intent.phrase, intent.meaning)
                     Result(true, true, "Got it. When I hear \"${intent.phrase}\", I'll understand \"${intent.meaning}\".")
                 }
             }
             is MemoryIntent.Remember -> {
-                if (SensitiveFilter.isSensitive(intent.text)) return Result(true, false, SensitiveFilter.REFUSAL)
+                if (SensitiveFilter.isSensitive(intent.text)) return Result(true, false, refusal)
                 val id = store.addFact(intent.text, intent.style)
-                if (id >= 0) Result(true, true, if (intent.style) "Okay, I'll keep that in mind." else "Okay, I'll remember that.")
-                else Result(true, false, "I couldn't save that.")
+                if (id >= 0) Result(true, true, if (intent.style) msg("Учту, сэр.", "Okay, I'll keep that in mind.") else msg("Запомнил, сэр.", "Okay, I'll remember that."))
+                else Result(true, false, msg("Не удалось сохранить заметку.", "I couldn't save that."))
             }
             is MemoryIntent.Forget -> {
                 val n = store.forget(intent.what)
-                if (n > 0) Result(true, true, "Okay, I forgot $n ${if (n == 1) "thing" else "things"}.")
-                else Result(true, true, "I don't have anything saved about that.")
+                if (n > 0) Result(true, true, msg("Удалено записей: $n.", "Okay, I forgot $n ${if (n == 1) "thing" else "things"}."))
+                else Result(true, true, msg("Ничего об этом не сохранилось.", "I don't have anything saved about that."))
             }
             MemoryIntent.ListAll -> {
                 val items = store.all()
-                if (items.isEmpty()) Result(true, true, "I haven't saved anything yet.")
-                else Result(true, true, "I remember ${items.size} ${if (items.size == 1) "thing" else "things"}. " +
-                    "The latest: ${items.take(3).joinToString("; ") { it.title }}. Open Memories in Jarvis to see or change them.")
+                if (items.isEmpty()) Result(true, true, msg("Пока ничего не сохранено.", "I haven't saved anything yet."))
+                else Result(true, true, msg("Сохранено записей: ${items.size}. Последние: ${items.take(3).joinToString("; ") { it.title }}. Остальные можно посмотреть в разделе памяти.", "I remember ${items.size} ${if (items.size == 1) "thing" else "things"}. " +
+                    "The latest: ${items.take(3).joinToString("; ") { it.title }}. Open Memories in Jarvis to see or change them."))
             }
         }
     }

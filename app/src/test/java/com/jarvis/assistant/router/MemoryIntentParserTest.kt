@@ -44,6 +44,17 @@ class MemoryIntentParserTest {
         assertEquals(MemoryIntent.ListAll, p("show my memories"))
     }
 
+    @Test fun russianMemoryCommands() {
+        assertEquals(MemoryIntent.Remember("мой проект называется Гараж", false), p("Джарвис, запомни, что мой проект называется Гараж."))
+        assertEquals(MemoryIntent.Remember("отвечай кратко", true), p("Запомни: отвечай кратко"))
+        assertEquals(MemoryIntent.Forget("Гараж"), p("Забудь про Гараж"))
+        assertEquals(MemoryIntent.ListAll, p("Что ты помнишь?"))
+        assertNull(p("Забудь всё"))
+        assertNull(p("Забудь %%%"))
+        assertNull(p("Запомни что"))
+        assertNull(p("Как работает память?"))
+    }
+
     @Test fun ordinaryTalkIsNotMemory() {
         assertNull(p("what is the weather"))
         assertNull(p("open youtube"))

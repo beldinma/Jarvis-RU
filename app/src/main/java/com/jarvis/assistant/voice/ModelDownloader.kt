@@ -30,8 +30,22 @@ object ModelDownloader {
         dir.walkBottomUp().filter { it != dir && it.name !in keep }.forEach { it.delete() }
 
     /** The ~100 MB Kokoro voice. */
-    fun downloadKokoro(context: Context, progress: (Int) -> Unit) =
-        download(context, Kokoro.MODEL_URL, Kokoro.modelDir(context), progress, ::openTarBz2)
+    @Synchronized
+    fun downloadKokoro(context: Context, progress: (Int) -> Unit) {
+        val tmp = File(context.cacheDir, "kokoro-ru-dima.install")
+        try {
+            progress(5)
+            context.assets.open("kokoro-ru-dima.tar.bz2").use { input ->
+                tmp.outputStream().use { output -> input.copyTo(output) }
+            }
+            progress(60)
+            unpack(tmp, Kokoro.modelDir(context), ::openTarBz2)
+            if (!Kokoro.isInstalled(context)) throw IOException("Incomplete Kokoro RU model")
+            progress(100)
+        } finally {
+            tmp.delete()
+        }
+    }
 
     private fun download(
         context: Context,

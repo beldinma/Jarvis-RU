@@ -42,7 +42,7 @@
     <string name="setup_banner">Jarvis still needs: %1$s. Tap to finish setup.</string>
     <string name="needs_mic">Jarvis needs microphone permission first.</string>
     <string name="settings_title">Settings</string>
-    <string name="kokoro_voice_tip">Voice: George and Lewis sound most like the films</string>
+    <string name="kokoro_voice_tip">Dima: experimental Russian neural voice</string>
     <string name="cloud_voice_note">Needs an internet connection. If the voice can\'t be reached, Jarvis uses Kokoro or the phone\'s voice instead.</string>
     <string name="preview_voice">Preview voice</string>
     <string name="section_listening">Listening</string>
@@ -65,7 +65,7 @@
     <string name="allow_screenshots">Let vision models see screenshots</string>
     <string name="max_steps">Max steps per task</string>
     <string name="rerun_setup">Run the setup walkthrough again</string>
-    <string name="engine_kokoro">Kokoro · on phone</string>
+    <string name="engine_kokoro">Kokoro RU · on phone</string>
     <string name="engine_system">System voice</string>
     <string name="wake_phrase_value">Wake phrase · %1$s</string>
     <string name="custom_wake_title">Custom wake phrase</string>
@@ -201,8 +201,8 @@
     <string name="item_wake_sub">Offline \"Hey Jarvis\" detector · 17 MB</string>
     <string name="item_speech_title">Speech recognition</string>
     <string name="item_speech_sub">Understands your commands offline · 57 MB</string>
-    <string name="item_voice_title">Kokoro voice</string>
-    <string name="item_voice_sub">Natural on-device voice · 100 MB</string>
+    <string name="item_voice_title">Kokoro RU voice</string>
+    <string name="item_voice_sub">Russian local voice · included in test APK</string>
     <string name="toast_a11y">Tap \"Installed apps\" (or \"Downloaded apps\"), then \"Jarvis phone control\", and switch it on.</string>
     <string name="toast_battery">Find Jarvis in the list and set it to \"Don\'t optimise\" or \"Unrestricted\".</string>
     <string name="unpacking">Unpacking…</string>

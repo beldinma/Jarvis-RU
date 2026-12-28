@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as temp:
     voice.tofile(pack / "voices.bin")
     vocab = json.loads(hf("kokoro-config.json").read_text(encoding="utf-8"))["vocab"]
     assert vocab[" "] == 16 and len(vocab) > 50
-    (pack / "tokens.txt").write_text("<pad> 0\n" + "".join(f"{token} {idx}\n" for token, idx in sorted(vocab.items(), key=lambda x:x[1])), encoding="utf-8")
+    (pack / "tokens.txt").write_text("".join(f"{token} {idx}\n" for token, idx in sorted(vocab.items(), key=lambda x:x[1])), encoding="utf-8")
     # Use the same espeak data as the current Android engine; only copy its data files.
     archive = root / "base.tar.bz2"
     urllib.request.urlretrieve("https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-en-v0_19.tar.bz2", archive)

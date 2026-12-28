@@ -43,9 +43,9 @@ object Kokoro {
         "Sorry, I didn't catch that.",
     ) + com.jarvis.assistant.persona.Persona.ALL_GREETINGS + com.jarvis.assistant.persona.Persona.ACKNOWLEDGEMENTS
 
-    fun modelDir(context: Context) = File(context.filesDir, "kokoro")
+    fun modelDir(context: Context) = File(context.filesDir, "kokoro-ru-dima-v1")
     fun isInstalled(context: Context) =
-        File(modelDir(context), "voices.bin").exists() && File(modelDir(context), "model.int8.onnx").exists()
+        File(modelDir(context), "voices.bin").isFile && File(modelDir(context), "model.int8.onnx").isFile && File(modelDir(context), "tokens.txt").isFile && File(modelDir(context), "espeak-ng-data/ru_dict").isFile
 
     // Speech is made on one thread and played on another, so the next piece is made while this one plays.
     private val worker = Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "kokoro").apply { priority = Thread.MAX_PRIORITY } }
@@ -198,7 +198,7 @@ object Kokoro {
                     val heard = if (stock) ArrayList<FloatArray>() else null
                     val t0 = SystemClock.elapsedRealtime()
                     makePaced(text, pacer, SAMPLE_RATE, out = { speech.audio += it; !speech.cancelled }) { piece, emit ->
-                        engine.generateWithCallback(piece, speaker, speed, ChunkCallback { samples ->
+                        engine.generateWithCallback(piece, 0, speed, ChunkCallback { samples ->
                             heard?.add(samples)
                             emit(samples)
                         })
@@ -241,7 +241,7 @@ object Kokoro {
                 val f = cacheFile(app, phrase, speaker, speed)
                 if (f.exists()) continue
                 val engine = engine(app) ?: return@execute
-                runCatching { writePcm(f, engine.generate(phrase, speaker, speed).samples) }
+                runCatching { writePcm(f, engine.generate(phrase, 0, speed).samples) }
             }
             scheduleUnload()
         }
@@ -270,6 +270,7 @@ object Kokoro {
                             voices = File(dir, "voices.bin").absolutePath,
                             tokens = File(dir, "tokens.txt").absolutePath,
                             dataDir = File(dir, "espeak-ng-data").absolutePath,
+                            lang = "ru",
                         ),
                         numThreads = VOICE_THREADS, // the phone's fast cores
                     ),
@@ -305,7 +306,7 @@ object Kokoro {
     }
 
     private fun cacheFile(context: Context, text: String, speaker: Int, speed: Float): File =
-        File(context.cacheDir, "kokoro-phrases/${speaker}_${(speed * 100).toInt()}_${text.hashCode().toUInt()}.pcm")
+        File(context.cacheDir, "kokoro-ru-dima-v1-phrases/${speaker}_${(speed * 100).toInt()}_${text.hashCode().toUInt()}.pcm")
 
     private fun writePcm(f: File, samples: FloatArray) {
         f.parentFile?.mkdirs()

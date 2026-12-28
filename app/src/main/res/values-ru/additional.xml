@@ -7,7 +7,7 @@
     <string name="setup_needs_model">модель ИИ</string>
     <string name="setup_banner">Для настройки Джарвиса ещё требуется: %1$s. Нажмите для завершения.</string>
     <string name="needs_mic">Сначала разрешите Джарвису доступ к микрофону.</string>
-    <string name="kokoro_voice_tip">Голос: George и Lewis больше всего напоминают голоса из фильмов.</string>
+    <string name="kokoro_voice_tip">Дима — русский нейросетевой голос.</string>
     <string name="cloud_voice_note">Требуется интернет. Если облачный голос недоступен, Джарвис использует Kokoro или системный голос телефона.</string>
     <string name="interrupt_by_talking_hint">Начните говорить поверх Джарвиса или скажите «stop», чтобы остановить его и задать вопрос. Во время озвучивания микрофон остаётся включённым с подавлением эха.</string>
     <string name="keep_listening_hint">В течение нескольких секунд после ответа можно продолжить разговор без повторения фразы активации.</string>
@@ -21,14 +21,14 @@
     <string name="allow_screenshots">Разрешить моделям с поддержкой изображений видеть снимки экрана</string>
     <string name="max_steps">Максимум шагов на задачу</string>
     <string name="rerun_setup">Запустить первоначальную настройку заново</string>
-    <string name="engine_kokoro">Kokoro · на телефоне</string>
+    <string name="engine_kokoro">Kokoro RU · на телефоне</string>
     <string name="wake_phrase_value">Фраза активации · %1$s</string>
     <string name="custom_wake_title">Собственная фраза активации</string>
     <string name="custom_wake_message">Добавьте английскую фразу наряду с Hey Jarvis. Очистите поле для возврата к стандартной фразе.</string>
     <string name="wake_phrase_invalid">Используйте английские буквы и пробелы, не более 40 символов.</string>
     <string name="voice_speed">Скорость %1$.2f×</string>
     <string name="add_key_first">Сначала добавьте API-ключ %1$s.</string>
-    <string name="kokoro_not_downloaded">Сначала скачайте голос Kokoro. Пока используется системный голос.</string>
+    <string name="kokoro_not_downloaded">Сначала установите голос Kokoro RU. Пока используется системный голос.</string>
     <string name="kokoro_slow">На этом телефоне Kokoro создаёт секунду речи за %1$.1f с, поэтому возникают паузы между фразами. Облачный или системный голос не будет делать такие паузы.</string>
     <string name="played_backup">%1$s\nВместо выбранного использован резервный голос.</string>
     <string name="kokoro_problem">Проблема Kokoro: %1$s</string>
@@ -86,8 +86,8 @@
     <string name="ob_bg_title">Работа в фоновом режиме</string>
     <string name="ob_bg_body">Разрешите Джарвису работать в фоне, чтобы он слышал «Hey Jarvis» при выключенном экране.\n\nНа Samsung, Xiaomi и некоторых других телефонах также выберите «Без ограничений» в настройках батареи Джарвиса.</string>
     <string name="ob_dl_title">Слух и голос</string>
-    <string name="ob_dl_body">Три компонента, работающие на телефоне: распознавание «Hey Jarvis», распознавание команд и естественный голос Kokoro. По возможности используйте Wi-Fi. Можно продолжить настройку во время загрузки.</string>
-    <string name="download_all">Скачать всё (175 МБ)</string>
+    <string name="ob_dl_body">Три компонента, работающие на телефоне: распознавание «Hey Jarvis», распознавание команд и русский голос Kokoro RU. Голос уже в комплекте. Для загрузки распознавания речи используйте Wi-Fi.</string>
+    <string name="download_all">Настроить всё (загрузка 74 МБ)</string>
     <string name="ob_model_title">Подключите мой интеллект</string>
     <string name="ob_model_body_none">Выберите ИИ: Claude, OpenAI или модель на своём компьютере через LM Studio или Ollama. Позже можно добавить другие модели и выбрать основную.</string>
     <string name="ob_model_body">Я буду использовать %1$s. На странице моделей можно добавить другие модели и изменить основную.</string>
@@ -98,7 +98,7 @@
     <string name="item_bg_sub">Позволяет Джарвису слушать при выключенном экране</string>
     <string name="item_wake_sub">Офлайн-распознавание «Hey Jarvis» · 17 МБ</string>
     <string name="item_speech_sub">Распознавание команд офлайн · 57 МБ</string>
-    <string name="item_voice_sub">Естественный голос на телефоне · 100 МБ</string>
+    <string name="item_voice_sub">Русский локальный голос · в комплекте</string>
     <string name="toast_a11y">Нажмите «Установленные приложения» (или «Загруженные приложения»), затем управление телефоном Jarvis и включите его.</string>
     <string name="toast_battery">Найдите Джарвиса в списке и выберите «Не оптимизировать» или «Без ограничений».</string>
     <string name="history_intro">Нажмите задачу, чтобы просмотреть шаги. Удерживайте для удаления.</string>

@@ -97,7 +97,7 @@
     <string name="item_bg_title">Работа в фоне</string>
     <string name="item_wake_title">Фраза активации</string>
     <string name="item_speech_title">Распознавание речи</string>
-    <string name="item_voice_title">Голос Kokoro</string>
+    <string name="item_voice_title">Голос Kokoro RU</string>
     <string name="unpacking">Распаковка…</string>
     <string name="downloading_percent">Загрузка… %1$d%%</string>
     <string name="download_failed">Ошибка загрузки: %1$s</string>

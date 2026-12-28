@@ -1,0 +1,47 @@
+name: Kokoro RU restored localization APK
+on:
+  push:
+    branches: ['test/kokoro-ru-restored']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install model conversion and runtime dependencies
+        run: python -m pip install "sherpa-onnx==1.13.8" onnx numpy soundfile huggingface_hub
+      - name: Convert Russian model and generate samples
+        run: python tools/prepare_kokoro_ru.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kokoro-ru-samples
+          path: kokoro-ru-samples
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check restored Russian resources
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = Path('app/src/main/res/values-ru')
+          keys = [x.attrib['name'] for p in root.glob('*.xml') for x in ET.parse(p).getroot() if 'name' in x.attrib]
+          assert len(keys) == len(set(keys)), 'Duplicate Russian resource names'
+          required = 'ob_welcome_title ob_welcome_body ob_mic_title ob_mic_body ob_control_title ob_bg_title ob_dl_title ob_dl_body ob_model_title ob_done_title ob_done_body setup_banner routines models_intro no_models_hint backup_models_hint voice_speed'.split()
+          assert set(required) <= set(keys), set(required) - set(keys)
+          print('Russian resources:', len(keys))
+          PY
+      - name: Build Android APK
+        run: bash gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jarvis-RU-Dima-RUS-FIX-arm64
+          path: app/build/outputs/apk/debug/*arm64*v8a*debug.apk
+          if-no-files-found: error

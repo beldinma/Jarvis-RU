@@ -47,7 +47,7 @@ class SettingsFragment : Fragment() {
             showVoiceSection()
         }
         refreshers += Setup.bindRows(activity, ui.kokoroRow, listOf(Setup.Item.VOICE))
-        KOKORO_VOICES.forEach { ui.voiceChips.addChoice("${it.name} · ${if (it.accent.startsWith("British")) "UK" else "US"}", it.sid.toString()) }
+        KOKORO_VOICES.forEach { ui.voiceChips.addChoice("${it.name} · ${if (it.accent.startsWith("Russian")) "RU" else if (it.accent.startsWith("British")) "UK" else "US"}", it.sid.toString()) }
         ui.voiceChips.select(settings.kokoroSpeaker.toString())
         ui.voiceChips.setOnCheckedStateChangeListener { _, _ ->
             ui.voiceChips.selectedTag?.toIntOrNull()?.let {

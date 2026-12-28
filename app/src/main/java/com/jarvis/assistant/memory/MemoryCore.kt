@@ -12,6 +12,7 @@ object MemoryPrompt {
     private val STOP = setOf(
         "the", "and", "for", "you", "are", "was", "what", "who", "how", "why", "when", "where", "this", "that", "with", "have",
         "has", "had", "can", "could", "would", "should", "tell", "about", "please", "jarvis", "your", "from", "into", "mera",
+        "что", "как", "где", "когда", "почему", "какой", "какая", "какие", "расскажи", "пожалуйста", "джарвис", "мне", "меня", "мои", "мой", "моей", "про", "это", "который",
         "meri", "mere", "kya", "hai", "ho", "ko", "ka", "ki", "ke", "se", "mein", "par", "aur",
     )
 

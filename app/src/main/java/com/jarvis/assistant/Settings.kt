@@ -223,7 +223,7 @@ class Settings(context: Context) {
         set(v) = prefs.edit().putString("voice_engine", v).apply()
 
     var kokoroSpeaker: Int
-        get() = prefs.getInt("kokoro_sid", KOKORO_VOICES.first().sid)
+        get() = 0
         set(v) = prefs.edit().putInt("kokoro_sid", v).apply()
 
     var voiceSpeed: Float
@@ -400,16 +400,4 @@ val CLOUD_VOICES = listOf(
 data class KokoroVoice(val sid: Int, val name: String, val accent: String)
 
 /** Speakers in the kokoro-en-v0_19 model; sid is the model's speaker id. British male first: it suits Jarvis. */
-val KOKORO_VOICES = listOf(
-    KokoroVoice(9, "George", "British male"),
-    KokoroVoice(10, "Lewis", "British male"),
-    KokoroVoice(7, "Emma", "British female"),
-    KokoroVoice(8, "Isabella", "British female"),
-    KokoroVoice(5, "Adam", "American male"),
-    KokoroVoice(6, "Michael", "American male"),
-    KokoroVoice(1, "Bella", "American female"),
-    KokoroVoice(2, "Nicole", "American female"),
-    KokoroVoice(3, "Sarah", "American female"),
-    KokoroVoice(4, "Sky", "American female"),
-    KokoroVoice(0, "Default", "American female"),
-)
+val KOKORO_VOICES = listOf(KokoroVoice(0, "Dima", "Russian male"))

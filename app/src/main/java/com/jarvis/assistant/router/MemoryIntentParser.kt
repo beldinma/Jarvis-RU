@@ -27,7 +27,7 @@ object MemoryIntentParser {
     private val TEACH_HI_MATLAB = Regex("""^(.+?)\s+ka matlab\s+(.+?)\s+(?:app\s+)?hai[.!]?$""", OPT)
 
     private val REMEMBER = Regex("""^(?:please\s+)?(?:remember|note|keep in mind|don't forget|dont forget)(?:\s+that)?[,:]?\s+(.+)$""", OPT)
-    private val REMEMBER_RU = Regex("""^(?:пожалуйста[,\s]+)?(?:запомни|сохрани в памяти|запиши в память|не забывай)(?:\s*,?\s+что\b)?[,:]?\s+(.+)$""", OPT)
+    private val REMEMBER_RU = Regex("""^(?:пожалуйста[,\s]+)?(?:запомни|сохрани в памяти|запиши в память|не забывай)(?:\s*,?\s+что(?=\s|[:,]))?[,:]?\s+(.+)$""", OPT)
     private val FORGET_RU = Regex("""^(?:пожалуйста[,\s]+)?(?:забудь|удали из памяти|сотри из памяти)(?:\s+(?:про|о|об))?\s+(.+)$""", OPT)
     private val LIST_RU = Regex("""^(?:что ты (?:помнишь|знаешь обо мне)|покажи (?:мои )?(?:заметки|воспоминания|память)|покажи что ты запомнил|что ты запомнил)[?.!]*$""", OPT)
     private val STYLE_RU = Regex("""(?:отвечай|говори|общайся|обращайся|ответы|предпочитаю|предпочтение)""", OPT)
